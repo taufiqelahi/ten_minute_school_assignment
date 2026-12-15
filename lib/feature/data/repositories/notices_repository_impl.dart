@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:school_notice/feature/data/data_sources/notices_remote_data_source.dart';
 import 'package:school_notice/feature/data/data_sources/read_state_local_data_source.dart';
 import 'package:school_notice/feature/domain/entities/notice_feed.dart';
 import 'package:school_notice/feature/domain/failures/notices_failure.dart';
 import 'package:school_notice/feature/domain/repositories/notices_repository.dart';
-
 
 class NoticesRepositoryImpl implements NoticesRepository {
   NoticesRepositoryImpl({
@@ -73,13 +73,14 @@ class NoticesRepositoryImpl implements NoticesRepository {
         DioExceptionType.connectionTimeout ||
         DioExceptionType.sendTimeout ||
         DioExceptionType.receiveTimeout =>
-          const NetworkFailure(),
+        const NetworkFailure(),
         DioExceptionType.badResponse => const ServerFailure(),
         _ => const UnknownFailure(),
       };
     } on NoticesFailure {
       rethrow;
-    } on Object {
+    } on Object catch (error, stackTrace) {
+      debugPrint('NoticesRepository unexpected error: $error\n$stackTrace');
       throw const UnknownFailure();
     }
   }

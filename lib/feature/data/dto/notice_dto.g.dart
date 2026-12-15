@@ -9,33 +9,33 @@ part of 'notice_dto.dart';
 _NoticeDto _$NoticeDtoFromJson(Map<String, dynamic> json) => _NoticeDto(
   id: json['id'] as String,
   category: json['category'] as String,
-  titleEn: json['titleEn'] as String,
-  titleBn: json['titleBn'] as String,
-  bodyEn: json['bodyEn'] as String,
-  bodyBn: json['bodyBn'] as String,
-  publishedAt: DateTime.parse(json['publishedAt'] as String),
-  isRead: json['isRead'] as bool? ?? false,
-  linkUrl: json['linkUrl'] as String?,
-  linkLabel: json['linkLabel'] as String?,
+  titleEn: json['title_en'] as String,
+  titleBn: json['title_bn'] as String,
+  bodyEn: json['body_en'] as String,
+  bodyBn: json['body_bn'] as String,
+  publishedAt: DateTime.parse(json['published_at'] as String),
+  isRead: json['is_read'] as bool? ?? false,
+  linkUrl: json['link_url'] as String?,
+  linkLabel: json['link_label'] as String?,
 );
 
 Map<String, dynamic> _$NoticeDtoToJson(_NoticeDto instance) =>
     <String, dynamic>{
       'id': instance.id,
       'category': instance.category,
-      'titleEn': instance.titleEn,
-      'titleBn': instance.titleBn,
-      'bodyEn': instance.bodyEn,
-      'bodyBn': instance.bodyBn,
-      'publishedAt': instance.publishedAt.toIso8601String(),
-      'isRead': instance.isRead,
-      'linkUrl': instance.linkUrl,
-      'linkLabel': instance.linkLabel,
+      'title_en': instance.titleEn,
+      'title_bn': instance.titleBn,
+      'body_en': instance.bodyEn,
+      'body_bn': instance.bodyBn,
+      'published_at': instance.publishedAt.toIso8601String(),
+      'is_read': instance.isRead,
+      'link_url': instance.linkUrl,
+      'link_label': instance.linkLabel,
     };
 
 _NoticesResponseDto _$NoticesResponseDtoFromJson(Map<String, dynamic> json) =>
     _NoticesResponseDto(
-      serverTime: DateTime.parse(json['serverTime'] as String),
+      serverTime: DateTime.parse(json['server_time'] as String),
       notices: (json['notices'] as List<dynamic>)
           .map((e) => NoticeDto.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -43,6 +43,6 @@ _NoticesResponseDto _$NoticesResponseDtoFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$NoticesResponseDtoToJson(_NoticesResponseDto instance) =>
     <String, dynamic>{
-      'serverTime': instance.serverTime.toIso8601String(),
+      'server_time': instance.serverTime.toIso8601String(),
       'notices': instance.notices,
     };

@@ -215,8 +215,8 @@ return $default(_that.id,_that.category,_that.titleEn,_that.titleBn,_that.bodyEn
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(fieldRename: FieldRename.snake)
 class _NoticeDto extends NoticeDto {
   const _NoticeDto({required this.id, required this.category, required this.titleEn, required this.titleBn, required this.bodyEn, required this.bodyBn, required this.publishedAt, this.isRead = false, this.linkUrl, this.linkLabel}): super._();
   factory _NoticeDto.fromJson(Map<String, dynamic> json) => _$NoticeDtoFromJson(json);
@@ -497,8 +497,8 @@ return $default(_that.serverTime,_that.notices);case _:
 }
 
 /// @nodoc
-@JsonSerializable()
 
+@JsonSerializable(fieldRename: FieldRename.snake)
 class _NoticesResponseDto implements NoticesResponseDto {
   const _NoticesResponseDto({required this.serverTime, required   List<NoticeDto> notices}): _notices = notices;
   factory _NoticesResponseDto.fromJson(Map<String, dynamic> json) => _$NoticesResponseDtoFromJson(json);

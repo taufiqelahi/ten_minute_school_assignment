@@ -57,9 +57,11 @@ class NoticesScreen extends ConsumerWidget {
           iconBackground: scheme.errorContainer,
           title: context.t('error.title'),
           message: context.t(
-            error is ServerFailure
-                ? 'error.message_server'
-                : 'error.message_network',
+            switch (error) {
+              NetworkFailure() => 'error.message_network',
+              ServerFailure() => 'error.message_server',
+              _ => 'error.message_unknown',
+            },
           ),
           actionLabel: context.t('actions.retry'),
           onAction: controller.retryLoad,

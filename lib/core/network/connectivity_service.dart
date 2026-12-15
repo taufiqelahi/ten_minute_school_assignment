@@ -1,16 +1,29 @@
-import 'package:connectivity_plus/connectivity_plus.dart';
+import 'dart:io';
 
-/// Tiny wrapper so the rest of the app never touches the plugin directly.
+import 'package:flutter/foundation.dart';
+
+/// Checks real internet reachability with a DNS lookup instead of trusting the
+/// platform's connectivity flag (which can be wrong on emulators/simulators).
 class ConnectivityService {
   const ConnectivityService();
 
+  static const _hosts = ['example.com', 'google.com'];
+
   Future<bool> isOnline() async {
-    try {
-      final results = await Connectivity().checkConnectivity();
-      return results.any((result) => result != ConnectivityResult.none);
-    } on Object {
-      // If the plugin is unavailable (e.g. in tests) assume we are online.
-      return true;
+    if (kIsWeb) return true;
+
+    for (final host in _hosts) {
+      try {
+        final result = await InternetAddress.lookup(host)
+            .timeout(const Duration(seconds: 3));
+        if (result.isNotEmpty && result.first.rawAddress.isNotEmpty) {
+          return true;
+        }
+      } on Object {
+        // Try the next host.
+      }
     }
+    debugPrint('ConnectivityService: device appears to be offline');
+    return false;
   }
 }

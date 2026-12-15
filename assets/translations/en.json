@@ -42,7 +42,8 @@
   "error": {
     "title": "Couldn't load notices",
     "message_network": "Check your connection and try again.",
-    "message_server": "Something went wrong on our side. Please try again."
+    "message_server": "Something went wrong on our side. Please try again.",
+    "message_unknown": "Something unexpected happened. Please try again."
   },
   "actions": {
     "retry": "Retry",
