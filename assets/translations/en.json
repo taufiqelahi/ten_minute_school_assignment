@@ -1,0 +1,82 @@
+{
+  "app": {
+    "title": "Notices"
+  },
+  "header": {
+    "mark_all_read": "Mark all read",
+    "settings": "Settings"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "category": {
+    "general": "General",
+    "exams": "Exams",
+    "classes": "Classes"
+  },
+  "notice": {
+    "new": "New",
+    "unread_label": "Unread",
+    "read_label": "Read",
+    "mark_read": "Mark read",
+    "mark_unread": "Mark unread"
+  },
+  "a11y": {
+    "unread_count": "{} unread notices",
+    "loading": "Loading notices"
+  },
+  "empty": {
+    "title": "No notices yet",
+    "message": "New notices from your school show up here"
+  },
+  "caught_up": {
+    "title": "You're all caught up",
+    "message": "No unread notices right now."
+  },
+  "filtered_empty": {
+    "title": "Nothing here",
+    "message": "No notices match this filter.",
+    "action": "Show all"
+  },
+  "error": {
+    "title": "Couldn't load notices",
+    "message_network": "Check your connection and try again.",
+    "message_server": "Something went wrong on our side. Please try again."
+  },
+  "actions": {
+    "retry": "Retry",
+    "undo": "Undo"
+  },
+  "snackbar": {
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_unread_failed": "Couldn't mark as unread",
+    "mark_all_failed": "Couldn't mark all as read",
+    "refresh_failed": "Couldn't refresh. Showing your last notices.",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread",
+    "link_failed": "Couldn't open the link"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{} min ago",
+    "hours_ago": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "debug": "Debug tools",
+    "debug_hint": "Make the next request fail once to see the error and rollback states.",
+    "fail_load": "Fail next load",
+    "fail_save": "Fail next save"
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  }
+}
